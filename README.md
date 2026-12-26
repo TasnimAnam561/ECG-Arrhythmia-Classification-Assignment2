@@ -47,5 +47,5 @@ ROC-AUC (OvR) & PR-AUC (Macro): Threshold-independent ranking metrics for multi-
 
 
 
-Model Performance Summary
+**Model Performance Summary**
 Visual comparisons, confusion matrices, and round-by-round Accuracy/Macro F1 curves are stored in the results/plots/ directory (e.g., cm_centralized.png, cm_fl_iid.png, cm_fl_non_iid.png, curves_fl_iid.png, curves_fl_non_iid.png), and numerical logs are saved in results/metrics/all_results.json.
