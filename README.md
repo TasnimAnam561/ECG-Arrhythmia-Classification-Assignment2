@@ -1,13 +1,12 @@
 # ECG-Arrhythmia-Classification-Assignment2
 
 
-Project Overview
+**Project Overview**
 This project implements a privacy-preserving Federated Learning workflow to classify ECG arrhythmia heartbeats using healthcare time-series data without centralizing raw patient signals. The objective is to preprocess ECG signals, simulate realistic IID and Non-IID hospital/clinic data partitions, train a federated deep learning model using FedAvg, and evaluate its comparative performance against centralized and federated baselines using standardized classification metrics.
 
 
 
-
-Dataset Description
+**Dataset Description**
 Dataset: MIT-BIH Arrhythmia Database (default; compatible with PTB-XL and ECG5000)
 Source: Kaggle preprocessed beat-segmented CSV format / PhysioNet
 Sequence Length: 187 time steps per heartbeat
@@ -21,7 +20,7 @@ Target Variable: Multi-class Classification (5 heartbeat classes)
 
 
 
-Data Preprocessing & Federation Setup
+**Data Preprocessing & Federation Setup**
 1. Signal Cleaning & Normalization: Missing or corrupted samples are handled cleanly, and signal amplitudes are normalized using per-record z-score standardization ($\mu=0, \sigma=1$) to ensure uniform scaling across recordings.
 2. Client Partitioning (IID vs. Non-IID): The training data is split across $K = 5$ simulated clients (hospitals/clinics) while keeping a held-out global test set:
          IID Split: Uniformly distributed classes across all clients.
@@ -30,7 +29,7 @@ Data Preprocessing & Federation Setup
 
 
 
-Model Architecture & Baselines 
+**Model Architecture & Baselines**
       A lightweight 1D Convolutional Neural Network (1D-CNN) is implemented in PyTorch for 1D ECG signal classification and trained across the following baselines:
 Centralized Upper-Bound: 1D-CNN trained on pooled training data to establish a reference benchmark.
 Federated Model (IID): 1D-CNN trained across clients with FedAvg weighted aggregation over $R = 15$ communication rounds ($E = 2$ local epochs per round, participation fraction $C = 1.0$).
@@ -38,7 +37,7 @@ Federated Model (Non-IID): Same 1D-CNN architecture and round budget trained on 
 
 
 
-Evaluation Metrics & Results
+**Evaluation Metrics & Results**
        Models are evaluated on the held-out global test set across rounds and at final convergence using standard multi-class classification metrics:
 Accuracy: Overall proportion of correct predictions across all heartbeat classes.
 Precision (Macro & Weighted): True positives relative to total predicted positives.
