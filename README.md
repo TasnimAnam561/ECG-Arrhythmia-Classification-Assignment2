@@ -2,7 +2,7 @@
 
 
 **Project Overview:**
-This project implements a privacy-preserving Federated Learning workflow to classify ECG arrhythmia heartbeats using healthcare time-series data without centralizing raw patient signals. The objective is to preprocess ECG signals, simulate realistic IID and Non-IID hospital/clinic data partitions, train a federated deep learning model using FedAvg, and evaluate its comparative performance against centralized and federated baselines using standardized classification metrics.
+          This project implements a privacy-preserving Federated Learning workflow to classify ECG arrhythmia heartbeats using healthcare time-series data without centralizing raw patient signals. The objective is to preprocess ECG signals, simulate realistic IID and Non-IID hospital/clinic data partitions, train a federated deep learning model using FedAvg, and evaluate its comparative performance against centralized and federated baselines using standardized classification metrics.
 
 
 
@@ -39,11 +39,11 @@ Federated Model (Non-IID): Same 1D-CNN architecture and round budget trained on 
 
 **Evaluation Metrics & Results:**
        Models are evaluated on the held-out global test set across rounds and at final convergence using standard multi-class classification metrics:
-Accuracy: Overall proportion of correct predictions across all heartbeat classes.
-Precision (Macro & Weighted): True positives relative to total predicted positives.
-Recall (Macro & Weighted): Ability of the model to correctly identify each arrhythmia class.
-F1-Score (Macro & Weighted): Harmonic mean of Precision and Recall, emphasizing Macro F1 so minority arrhythmia classes are not masked by majority normal beats.
-ROC-AUC (OvR) & PR-AUC (Macro): Threshold-independent ranking metrics for multi-class one-vs-rest evaluation.
+1. Accuracy: Overall proportion of correct predictions across all heartbeat classes.
+2. Precision (Macro & Weighted): True positives relative to total predicted positives.
+3. Recall (Macro & Weighted): Ability of the model to correctly identify each arrhythmia class.
+4. F1-Score (Macro & Weighted): Harmonic mean of Precision and Recall, emphasizing Macro F1 so minority arrhythmia classes 5. are not masked by majority normal beats.
+6. ROC-AUC (OvR) & PR-AUC (Macro): Threshold-independent ranking metrics for multi-class one-vs-rest evaluation.
 
 
 
